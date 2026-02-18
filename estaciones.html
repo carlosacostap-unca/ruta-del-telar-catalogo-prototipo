@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Estaciones – Ruta del Telar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">Ruta del Telar</div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="estaciones.html">Estaciones</a>
+        <a href="producciones.html">Producciones</a>
+        <a href="experiencias.html">Experiencias</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="recorrer.html">Cómo recorrer</a>
+        <a href="directorio.html">Directorio</a>
+        <a href="institucional.html">Institucional</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="faq.html">Preguntas frecuentes</a>
+        <a href="sumate.html">Sumate</a>
+        <a href="equipo.html">Equipo</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section pb-0">
+    <div class="container">
+      <a href="javascript:history.back()" class="btn-back">← Volver</a>
+      <h1>Estaciones</h1>
+      <p>
+        El objetivo de las 14 estaciones de la Ruta del Telar es crear un corredor turístico completo con la infraestructura necesaria para ofrecer servicios de alta calidad. Estos servicios incluyen: información cartográfica, alojamiento, actividades recreativas, información detallada sobre la Ruta y sus artesanos, espacios para exhibir productos (para facilitar la promoción y venta), opciones gastronómicas, servicios sanitarios y atención al público. Cada estación será la puerta de entrada a cada localidad y también, una ventana para mostrar su potencial natural y su desarrollo comunitario.
+      </p>
+      <div class="map-container" style="margin-top: 2rem;">
+        <div id="svg-map"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container grid-3">
+      <a href="estacion-antofagasta-de-la-sierra.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Antofagasta de la Sierra</h3>
+        <p>Altura y cosmovisión andina</p>
+      </a>
+      <a href="estacion-belen.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Belén</h3>
+        <p>Cuna del Poncho</p>
+      </a>
+      <a href="estacion-condor-huasi.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Cóndor Huasi</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-corral-quemado.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Corral Quemado</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-el-durazno.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>El Durazno</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-el-penon.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>El Peñón</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-hualfin.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Hualfín</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-laguna-blanca.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Laguna Blanca</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-londres.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Londres</h3>
+        <p>Historia viva del telar</p>
+      </a>
+      <a href="estacion-puerta-san-jose.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Puerta de San José</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-san-fernando.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>San Fernando</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-san-jose.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>San José</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-santa-maria.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Santa María</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+      <a href="estacion-villa-vil.html" class="card">
+        <div class="card-image-placeholder"></div>
+        <h3>Villa Vil</h3>
+        <p>Estación de la Ruta</p>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Ruta del Telar – Gobierno de Catamarca</p>
+    </div>
+  </footer>
+
+  <script>
+    fetch("assets/mapa-catamarca.svg")
+      .then(response => response.text())
+      .then(svg => {
+        const container = document.getElementById("svg-map");
+        container.innerHTML = svg;
+
+        // Clase al mapa base si no existe
+        const mapa = container.querySelector("g");
+        if (mapa) {
+          mapa.classList.add("province");
+        }
+      })
+      .catch(error => {
+        console.error("Error cargando el mapa SVG:", error);
+      });
+  </script>
+
+</body>
+
+</html>
